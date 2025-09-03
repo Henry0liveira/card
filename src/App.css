@@ -1,42 +1,238 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* Fonte */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap");
+
+:root {
+  --cor1: #e4004b;
+  --cor2: #ed775a;
+  --cor3: #fad691;
+  --cor4: #c9cdcf;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url("https://wallpapers.com/images/hd/neon-genesis-evangelion-concept-artwork-bts4ajqwmxwnkbkv.jpg") no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-container {
+  display: flex;
+  gap: 2rem;
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* Formulário */
+.formulario {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.formulario h2 {
+  margin-bottom: 1rem;
+  color: var(--cor1);
+}
+
+.formulario label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Inputs com ícone color picker ao lado */
+.color-input-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-picker-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("https://cdn-icons-png.flaticon.com/512/2867/2867978.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  position: relative;
+}
+
+.color-picker-icon input[type="color"] {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Habilidades */
+.habilidade-input {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  gap: 8px;
+}
+
+.habilidade-input input {
+  flex: 1;
+}
+
+.habilidade-input button {
+  flex-shrink: 0;
+  background: var(--cor1);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.habilidade-input button:hover {
+  background: var(--cor2);
+}
+
+.habilidades-lista {
+  margin-top: 10px;
+}
+
+.habilidade-badge {
+  display: inline-block;
+  background: var(--cor3);
+  color: black;
+  padding: 6px 10px;
+  margin: 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Cartão */
+.cartao {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
   text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  position: relative;
+  font-family: "Source Serif 4", serif;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.cartao-faixa {
+  height: 80px;
+  border-radius: 16px 16px 0 0;
+  margin: -20px -20px 20px -20px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.cartao-avatar {
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+.cartao-imagem {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+}
+
+.cartao h2,
+.cartao h3,
+.cartao p {
+  margin: 10px 0 5px;
+}
+
+.habilidades-cartao {
+  margin-top: 15px;
+}
+
+.download-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Download Button */
+.download-btn {
+    background-color: var(--cor1);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.download-btn:hover {
+    background-color: var(--cor2);
+}
+
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    align-items: center;
   }
-  to {
-    transform: rotate(360deg);
+  .formulario,
+  .cartao {
+    width: 100%;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (max-width: 768px) {
+  .cartao-imagem {
+    width: 100px;
+    height: 100px;
+  }
+  .cartao h2 {
+    font-size: 20px;
+  }
+  .cartao h3 {
+    font-size: 16px;
+  }
+  .cartao p {
+    font-size: 14px;
   }
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+@media (max-width: 480px) {
+  .app-container {
+    gap: 1rem;
+  }
+  .formulario {
+    padding: 15px;
+  }
+  .cartao {
+    padding: 15px;
+  }
+  .habilidade-badge {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
 }

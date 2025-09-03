@@ -1,68 +1,238 @@
+/* Fonte */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap");
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --cor1: #e4004b;
+  --cor2: #ed775a;
+  --cor3: #fad691;
+  --cor4: #c9cdcf;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  font-family: "Poppins", sans-serif;
+  background: url("https://wallpapers.com/images/hd/neon-genesis-evangelion-concept-artwork-bts4ajqwmxwnkbkv.jpg") no-repeat center center/cover;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.app-container {
+  display: flex;
+  gap: 2rem;
+  width: 90%;
+  max-width: 1200px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+/* Formulário */
+.formulario {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.formulario h2 {
+  margin-bottom: 1rem;
+  color: var(--cor1);
+}
+
+.formulario label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Inputs com ícone color picker ao lado */
+.color-input-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-picker-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("https://cdn-icons-png.flaticon.com/512/2867/2867978.png");
+  background-size: contain;
+  background-repeat: no-repeat;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  position: relative;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.color-picker-icon input[type="color"] {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Habilidades */
+.habilidade-input {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  gap: 8px;
+}
+
+.habilidade-input input {
+  flex: 1;
+}
+
+.habilidade-input button {
+  flex-shrink: 0;
+  background: var(--cor1);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.habilidade-input button:hover {
+  background: var(--cor2);
+}
+
+.habilidades-lista {
+  margin-top: 10px;
+}
+
+.habilidade-badge {
+  display: inline-block;
+  background: var(--cor3);
+  color: black;
+  padding: 6px 10px;
+  margin: 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Cartão */
+.cartao {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  position: relative;
+  font-family: "Source Serif 4", serif;
+}
+
+.cartao-faixa {
+  height: 80px;
+  border-radius: 16px 16px 0 0;
+  margin: -20px -20px 20px -20px;
+}
+
+.cartao-avatar {
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+.cartao-imagem {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+}
+
+.cartao h2,
+.cartao h3,
+.cartao p {
+  margin: 10px 0 5px;
+}
+
+.habilidades-cartao {
+  margin-top: 15px;
+}
+
+.download-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Download Button */
+.download-btn {
+    background-color: var(--cor1);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.download-btn:hover {
+    background-color: var(--cor2);
+}
+
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    align-items: center;
   }
-  a:hover {
-    color: #747bff;
+  .formulario,
+  .cartao {
+    width: 100%;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+  .cartao-imagem {
+    width: 100px;
+    height: 100px;
+  }
+  .cartao h2 {
+    font-size: 20px;
+  }
+  .cartao h3 {
+    font-size: 16px;
+  }
+  .cartao p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    gap: 1rem;
+  }
+  .formulario {
+    padding: 15px;
+  }
+  .cartao {
+    padding: 15px;
+  }
+  .habilidade-badge {
+    font-size: 12px;
+    padding: 4px 8px;
   }
 }
